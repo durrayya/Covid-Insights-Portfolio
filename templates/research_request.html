@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Data Portal | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .research-container {
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .research-header {
+            background: linear-gradient(135deg, #102c46, #087f8c);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .research-header h1 {
+            margin-bottom: 12px;
+        }
+
+        .research-header p {
+            line-height: 1.7;
+        }
+
+        .research-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .research-card h2 {
+            color: #12334d;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #34465a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #d9e1e8;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .research-btn {
+            background: #087f8c;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .research-btn:hover {
+            background: #066773;
+        }
+
+        .message-box {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .download-note {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .research-card,
+            .research-header {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>COVID Insights</h2>
+            <p>Data Exploration Dashboard</p>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-item">⌂ <span>Overview</span></a>
+            <a href="/country-analysis" class="nav-item">🌍 <span>Country Analysis</span></a>
+            <a href="/country-comparison" class="nav-item">⇄ <span>Country Comparison</span></a>
+            <a href="/vaccination-analysis" class="nav-item">💉 <span>Vaccination Analysis</span></a>
+            <a href="/government-policy" class="nav-item">🏛 <span>Government Policies</span></a>
+            <a href="/mobility-trends" class="nav-item">🚶 <span>Mobility Trends</span></a>
+            <a href="/data-explorer" class="nav-item">📊 <span>Data Explorer</span></a>
+            <a href="/about" class="nav-item">ℹ <span>About Project</span></a>
+            <a href="/research-request" class="nav-item active">📥 <span>Research & Data Portal</span></a>
+            <a href="/feedback" class="nav-item">✉ <span>Feedback</span></a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="research-container">
+
+            <section class="research-header">
+                <h1>Research & Data Download Portal</h1>
+
+                <p>
+                    Are you a student, researcher or data enthusiast?
+                    Submit your research requirements and explore
+                    historical COVID-19 datasets available in our database.
+                </p>
+            </section>
+
+            <section class="research-card">
+
+                <h2>Submit a Research Request</h2>
+
+                <form id="researchForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" name="full_name" maxlength="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" maxlength="150" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Institution / University</label>
+                            <input type="text" name="institution" maxlength="150">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Research Topic *</label>
+                            <input type="text" name="research_topic" maxlength="200" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dataset Required *</label>
+                            <select name="dataset" required>
+                                <option value="">Select Dataset</option>
+                                <option value="cases">Cases & Deaths</option>
+                                <option value="vaccinations">Vaccinations</option>
+                                <option value="testing">Testing</option>
+                                <option value="hospitalizations">Hospitalizations</option>
+                                <option value="excess_mortality">Excess Mortality</option>
+                                <option value="reproduction">Reproduction Rate</option>
+                                <option value="policies">Government Policies</option>
+                                <option value="mobility">Google Mobility</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Country *</label>
+                            <select name="country" required>
+                                <option value="All">All Countries</option>
+                                <option value="Pakistan">Pakistan</option>
+                                <option value="United States">United States</option>
+                                <option value="India">India</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Brazil">Brazil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Start Date *</label>
+                            <input type="date" name="start_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>End Date *</label>
+                            <input type="date" name="end_date" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Purpose of Research *</label>
+                            <textarea name="purpose" maxlength="500"
+                                      placeholder="Explain why you need this data..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Additional Details</label>
+                            <textarea name="additional_details" maxlength="1000"
+                                      placeholder="Any specific requirements?"></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="research-btn" id="submitResearch">
+                        Submit Research Request
+                    </button>
+
+                    <div id="researchMessage" class="message-box"></div>
+
+                </form>
+
+            </section>
+
+            <section class="research-card">
+
+                <h2>Download COVID-19 Data</h2>
+
+                <p class="download-note">
+                    You can also download available historical data directly
+                    from our SQL Server database. Select a dataset, country
+                    and date range to generate a CSV file.
+                </p>
+
+                <form id="downloadForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Dataset</label>
+                            <select name="dataset" required>
+                                <option value="cases">Cases & Deaths</option>
+                                <option value="vaccinations">Vaccinations</option>
+                                <option value="testing">Testing</option>
+                                <option value="hospitalizations">Hospitalizations</option>
+                                <option value="excess_mortality">Excess Mortality</option>
+                                <option value="reproduction">Reproduction Rate</option>
+                                <option value="policies">Government Policies</option>
+                                <option value="mobility">Google Mobility</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Country</label>
+                            <select name="country">
+                                <option value="All">All Countries</option>
+                                <option value="Pakistan">Pakistan</option>
+                                <option value="United States">United States</option>
+                                <option value="India">India</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Brazil">Brazil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" name="start_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" name="end_date" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="research-btn">
+                        Download CSV
+                    </button>
+
+                    <div id="downloadMessage" class="message-box"></div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/research.js') }}?v=1"></script>
+
+</body>
+</html>

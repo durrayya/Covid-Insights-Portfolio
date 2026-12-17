@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Country Analysis | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body><div class="dashboard">
+<aside class="sidebar"><div class="brand"><div class="brand-icon">C</div><span>COVID<span class="brand-light">Insights</span></span></div><p class="menu-label">ANALYTICS</p><nav class="side-nav"><a href="/" class="nav-item">⌂ <span>Overview</span></a><a href="/country-analysis" class="nav-item active">◎ <span>Country Analysis</span></a><a href="/country-comparison" class="nav-item">⇄ <span>Country Comparison</span></a><a href="/vaccination-analysis" class="nav-item">◉ <span>Vaccination Analysis</span></a><a href="/government-policy" class="nav-item">▤ <span>Government Policy</span></a><a href="/mobility-trends" class="nav-item">⌁ <span>Mobility Trends</span></a><a href="/data-explorer" class="nav-item">▦ <span>Data Explorer</span></a></nav><div class="sidebar-bottom"><p class="menu-label">PROJECT</p><a href="/about" class="nav-item">ⓘ <span>About Project</span></a><a href="/research-request" class="nav-item">⇩ <span>Research Portal</span></a><a href="/feedback" class="nav-item">✉ <span>Feedback</span></a><a href="/admin" class="nav-item">⌁ <span>Admin Login</span></a></div><div class="sidebar-footer"><span class="status-dot"></span>Historical database</div></aside>
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="breadcrumb">Dashboard / Country Analysis</p>
+            <h2>Country Analysis</h2>
+        </div>
+
+        <a href="/" class="data-badge">← Back to Overview</a>
+    </header>
+
+    <section class="section">
+
+        <p class="eyebrow">EXPLORE COUNTRY DATA</p>
+
+        <h2>Analyze COVID-19 by Country</h2>
+
+        <p class="section-description">
+            Select a country to explore its historical COVID-19 statistics.
+        </p>
+
+        <div class="chart-card" style="margin-top:25px;">
+
+            <label for="countrySelect">Select Country</label>
+
+            <select id="countrySelect"
+                    style="display:block; width:100%; max-width:400px;
+                    padding:13px; margin-top:12px; border:1px solid #e9eef3;
+                    border-radius:8px;">
+
+                <option value="">Choose a country...</option>
+
+                {% for country in countries %}
+                    <option value="{{ country[0] }}">
+                        {{ country[1] }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div id="countryResults" style="display:none;">
+
+            <div class="stats-grid" style="margin-top:30px;">
+
+                <div class="stat-card">
+                    <span>Total Cases</span>
+                    <h3 id="countryCases">-</h3>
+                    <p>Reported cases</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Deaths</span>
+                    <h3 id="countryDeaths">-</h3>
+                    <p>Reported deaths</p>
+                </div>
+
+            </div>
+
+            <div class="chart-card" style="margin-top:30px;">
+
+                <h3>COVID-19 Cases and Deaths Over Time</h3>
+
+                <div class="chart-container">
+                    <canvas id="countryChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="countryMessage" style="margin-top:20px; color:#8190a0;"></p>
+
+    </section>
+
+</main></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/country.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Research Requests | Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .admin-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #102c46, #087f8c);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .search-form {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            flex: 1;
+        }
+
+        button, .logout {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            background: #087f8c;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f1f7f8;
+            color: #12334d;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .logout {
+            float: right;
+            background: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>COVID Insights</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-item">⌂ <span>Website Home</span></a>
+            <a href="/research-request" class="nav-item">📥 <span>Research Portal</span></a>
+            <a href="/admin/requests" class="nav-item active">📋 <span>Research Requests</span></a>
+            <a href="/admin/logout" class="nav-item">↪ <span>Logout</span></a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="admin-container">
+
+            <section class="admin-header">
+
+                <a href="/admin/logout" class="logout">Logout</a>
+
+                <h1>Research Requests Dashboard</h1>
+
+                <p>View and manage submitted research requests.</p>
+
+            </section>
+
+            <section class="admin-card">
+
+                <h2>Submitted Requests ({{ requests|length }})</h2>
+
+                <form method="GET" class="search-form">
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search by name, email, institution or topic..."
+                        value="{{ search }}"
+                    >
+
+                    <button type="submit">Search</button>
+
+                </form>
+
+                {% if requests %}
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Institution</th>
+                            <th>Topic</th>
+                            <th>Dataset</th>
+                            <th>Country</th>
+                            <th>Dates</th>
+                            <th>Purpose</th>
+                            <th>Status</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for r in requests %}
+
+                        <tr>
+
+                            <td>{{ r.RequestID }}</td>
+                            <td>{{ r.FullName }}</td>
+                            <td>{{ r.Email }}</td>
+                            <td>{{ r.Institution or 'N/A' }}</td>
+                            <td>{{ r.ResearchTopic }}</td>
+                            <td>{{ r.Dataset }}</td>
+                            <td>{{ r.Country }}</td>
+
+                            <td>
+                                {{ r.StartDate }} – {{ r.EndDate }}
+                            </td>
+
+                            <td>{{ r.Purpose }}</td>
+
+                            <td>{{ r.Status }}</td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="/admin/update-status/{{ r.RequestID }}">
+
+                                    <select name="status">
+
+                                        <option value="Pending"
+                                            {% if r.Status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="Processing"
+                                            {% if r.Status == 'Processing' %}selected{% endif %}>
+                                            Processing
+                                        </option>
+
+                                        <option value="Completed"
+                                            {% if r.Status == 'Completed' %}selected{% endif %}>
+                                            Completed
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit">Save</button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                {% else %}
+
+                    <p>No research requests found.</p>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

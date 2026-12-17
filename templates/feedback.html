@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .feedback-heading {
+            margin-bottom: 28px;
+        }
+
+        .feedback-heading h1 {
+            font-size: 32px;
+            color: #243b53;
+            margin: 12px 0;
+        }
+
+        .feedback-heading p {
+            color: #8190a0;
+        }
+
+        .feedback-card {
+            background: white;
+            border: 1px solid #edf1f5;
+            border-radius: 18px;
+            padding: 32px;
+            max-width: 850px;
+        }
+
+        .feedback-card h2 {
+            color: #243b53;
+            margin-bottom: 10px;
+        }
+
+        .feedback-description {
+            color: #8190a0;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #243b53;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3e9;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #168b91;
+            box-shadow: 0 0 0 3px rgba(22, 139, 145, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .rating-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rating-options label {
+            cursor: pointer;
+            background: #f3f7fa;
+            border: 1px solid #e2e8ee;
+            padding: 12px 17px;
+            border-radius: 9px;
+            margin: 0;
+        }
+
+        .rating-options input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .submit-feedback {
+            background: #168b91;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 14px 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-feedback:hover {
+            background: #11777d;
+        }
+
+        .submit-feedback:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #feedbackMessage {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 9px;
+            display: none;
+        }
+
+        #feedbackMessage.success {
+            display: block;
+            background: #e7f7ef;
+            color: #167447;
+        }
+
+        #feedbackMessage.error {
+            display: block;
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .required {
+            color: #d9534f;
+        }
+
+        @media(max-width: 600px) {
+            .feedback-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>COVID<span class="brand-light">Insights</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="/" class="nav-item">
+                ⌂ <span>Overview</span>
+            </a>
+
+            <a href="/country-analysis" class="nav-item">
+                ◎ <span>Country Analysis</span>
+            </a>
+
+            <a href="/country-comparison" class="nav-item">
+                ⇄ <span>Country Comparison</span>
+            </a>
+
+            <a href="/vaccination-analysis" class="nav-item">
+                ◉ <span>Vaccination Analysis</span>
+            </a>
+
+            <a href="/government-policy" class="nav-item">
+                ▤ <span>Government Policies</span>
+            </a>
+
+            <a href="/mobility-trends" class="nav-item">
+                ⌁ <span>Mobility Trends</span>
+            </a>
+
+            <a href="/data-explorer" class="nav-item">
+                ▦ <span>Data Explorer</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="menu-label">INFORMATION</p>
+
+            <a href="/about" class="nav-item">
+                ⓘ <span>About Project</span>
+            </a>
+
+            <a href="/feedback" class="nav-item active">
+                ✉ <span>Feedback</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Historical COVID-19 Database
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Dashboard / Feedback</p>
+                <h2>Feedback</h2>
+            </div>
+
+        </header>
+
+
+        <section class="feedback-heading">
+
+            <p class="eyebrow">WE VALUE YOUR OPINION</p>
+
+            <h1>Share Your Feedback</h1>
+
+            <p>
+                Help us improve COVID Insights.
+                Share your experience, suggestions and ideas.
+            </p>
+
+        </section>
+
+
+        <!-- FEEDBACK FORM -->
+        <section class="feedback-card">
+
+            <h2>Feedback Form</h2>
+
+            <p class="feedback-description">
+                Complete the form below to submit your feedback.
+            </p>
+
+            <form id="feedbackForm">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        maxlength="100"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        maxlength="150"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Feedback Category <span class="required">*</span>
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="">Select a category</option>
+
+                        <option value="General Feedback">
+                            General Feedback
+                        </option>
+
+                        <option value="Website Experience">
+                            Website Experience
+                        </option>
+
+                        <option value="Data Accuracy">
+                            Data Accuracy
+                        </option>
+
+                        <option value="Feature Suggestion">
+                            Feature Suggestion
+                        </option>
+
+                        <option value="Bug Report">
+                            Bug Report
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Rate Your Experience <span class="required">*</span>
+                    </label>
+
+                    <div class="rating-options">
+
+                        {% for rating in range(1, 6) %}
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="rating"
+                                value="{{ rating }}"
+                                required>
+                            {{ rating }} ★
+                        </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Your Feedback <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="message"
+                        maxlength="1000"
+                        placeholder="Write your feedback here..."
+                        required></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-feedback"
+                    id="submitFeedback">
+
+                    Submit Feedback
+
+                </button>
+
+                <div id="feedbackMessage" role="status" aria-live="polite"></div>
+
+            </form>
+
+        </section>
+
+
+        <footer class="footer">
+
+            <p>
+                COVID Insights · Academic Database Management System Project
+            </p>
+
+            <p>
+                Thank you for helping us improve!
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/feedback.js') }}?v=1"></script>
+
+</body>
+</html>

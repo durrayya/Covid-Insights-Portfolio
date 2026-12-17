@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mobility Trends | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .mobility-header {
+            margin-bottom: 30px;
+        }
+
+        .mobility-header h1 {
+            font-size: 32px;
+            margin: 12px 0;
+            color: #243b53;
+        }
+
+        .mobility-header p {
+            color: #8190a0;
+        }
+
+        .mobility-selection,
+        .mobility-stat-card,
+        .mobility-chart-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #edf1f5;
+        }
+
+        .mobility-selection label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .mobility-selection select {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .mobility-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .mobility-stat-card h3 {
+            font-size: 15px;
+            color: #8190a0;
+            margin-bottom: 15px;
+        }
+
+        .mobility-stat-card h2 {
+            font-size: 26px;
+            color: #168b91;
+        }
+
+        .mobility-chart-card h2 {
+            color: #243b53;
+            margin-bottom: 12px;
+        }
+
+        .mobility-chart-card p {
+            color: #8190a0;
+            margin-bottom: 20px;
+        }
+
+        .mobility-chart {
+            height: 380px;
+            position: relative;
+        }
+
+        #mobilityMessage {
+            margin-top: 15px;
+            color: #8190a0;
+        }
+
+        .mobility-note {
+            color: #8190a0;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .mobility-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .mobility-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>COVID<span class="brand-light">Insights</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="/" class="nav-item">
+                ⌂ <span>Overview</span>
+            </a>
+
+            <a href="/" class="nav-item">
+                ▥ <span>Global Analysis</span>
+            </a>
+
+            <a href="/country-analysis" class="nav-item">
+                ◎ <span>Country Analysis</span>
+            </a>
+
+            <a href="/country-comparison" class="nav-item">
+                ⇄ <span>Country Comparison</span>
+            </a>
+
+            <a href="/vaccination-analysis" class="nav-item">
+                ◉ <span>Vaccination Analysis</span>
+            </a>
+
+            <a href="/government-policy" class="nav-item">
+                ▤ <span>Government Policies</span>
+            </a>
+
+            <a href="/mobility-trends" class="nav-item active">
+                ⌁ <span>Mobility Trends</span>
+            </a>
+
+            <a href="/data-explorer" class="nav-item">
+                ▦ <span>Data Explorer</span>
+            </a>
+
+        </nav>
+
+        <!-- INFORMATION -->
+        <div class="sidebar-bottom">
+
+            <p class="menu-label">INFORMATION</p>
+
+            <a href="/about" class="nav-item">
+                ⓘ <span>About Project</span>
+            </a>
+
+            <a href="/feedback" class="nav-item">
+                ✉ <span>Feedback</span>
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Historical COVID-19 Database
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Dashboard / Mobility Trends</p>
+                <h2>Mobility Analysis</h2>
+            </div>
+
+            <div class="topbar-right">
+                <span class="data-badge">● Historical Data</span>
+                <div class="profile">CI</div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="mobility-header">
+
+            <p class="eyebrow">GOOGLE COMMUNITY MOBILITY DATA</p>
+
+            <h1>COVID-19 Mobility Trends</h1>
+
+            <p>
+                Explore changes in people's movement across different
+                locations during the COVID-19 pandemic.
+            </p>
+
+        </section>
+
+
+        <!-- COUNTRY SELECTION -->
+        <section class="mobility-selection">
+
+            <label for="mobilityCountry">Select Country</label>
+
+            <select id="mobilityCountry">
+
+                <option value="">Choose a country</option>
+
+                {% for country in countries %}
+                <option value="{{ country[0] }}">
+                    {{ country[1] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <p id="mobilityMessage">
+                Select a country to explore mobility trends.
+            </p>
+
+        </section>
+
+
+        <!-- MOBILITY STATISTICS -->
+        <section class="mobility-stats">
+
+            <div class="mobility-stat-card">
+                <h3>Retail & Recreation</h3>
+                <h2 id="retailValue">--</h2>
+            </div>
+
+            <div class="mobility-stat-card">
+                <h3>Grocery & Pharmacy</h3>
+                <h2 id="groceryValue">--</h2>
+            </div>
+
+            <div class="mobility-stat-card">
+                <h3>Parks</h3>
+                <h2 id="parksValue">--</h2>
+            </div>
+
+            <div class="mobility-stat-card">
+                <h3>Transit Stations</h3>
+                <h2 id="transitValue">--</h2>
+            </div>
+
+            <div class="mobility-stat-card">
+                <h3>Workplaces</h3>
+                <h2 id="workplaceValue">--</h2>
+            </div>
+
+            <div class="mobility-stat-card">
+                <h3>Residential</h3>
+                <h2 id="residentialValue">--</h2>
+            </div>
+
+        </section>
+
+
+        <!-- MOBILITY CHART -->
+        <section class="mobility-chart-card">
+
+            <h2>Community Mobility Over Time</h2>
+
+            <p>
+                Percentage change in visits and time spent at different locations.
+            </p>
+
+            <div class="mobility-chart">
+                <canvas id="mobilityChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- DATA NOTE -->
+        <p class="mobility-note">
+            Source: Google Community Mobility Reports.
+            Values represent percentage changes relative to baseline mobility,
+            not actual visitor counts.
+        </p>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                COVID Insights · Academic Database Management System Project
+            </p>
+
+            <p>
+                Historical data sourced from Our World in Data and Google.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- LOAD CHART.JS ONCE -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- LOAD MOBILITY JAVASCRIPT ONCE -->
+<script src="{{ url_for('static', filename='js/mobility.js') }}?v=3"></script>
+
+</body>
+</html>

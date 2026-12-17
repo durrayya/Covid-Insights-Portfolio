@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COVID Insights | Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/overview-fixes.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>COVID<span class="brand-light">Insights</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="/" class="nav-item active">
+                ⌂ <span>Overview</span>
+            </a>
+
+            <a href="/country-analysis" class="nav-item">
+                ◎ <span>Country Analysis</span>
+            </a>
+
+            <a href="/country-comparison" class="nav-item">
+                ⇄ <span>Country Comparison</span>
+            </a>
+
+            <a href="/vaccination-analysis" class="nav-item">
+                ◉ <span>Vaccination Analysis</span>
+            </a>
+
+            <a href="/government-policy" class="nav-item">
+                ▤ <span>Government Policies</span>
+            </a>
+
+            <!-- MOBILITY TRENDS -->
+            <a href="/mobility-trends" class="nav-item">
+                ⌁ <span>Mobility Trends</span>
+            </a>
+
+           <a href="/data-explorer" class="nav-item">
+    ▦ <span>Data Explorer</span>
+</a>
+
+        </nav>
+
+
+        <!-- INFORMATION -->
+        <div class="sidebar-bottom">
+
+            <p class="menu-label">INFORMATION</p>
+
+           <a href="/about" class="nav-item">
+    ℹ <span>About Project</span>
+</a>
+<a href="/research-request" class="nav-item">
+    📥 <span>Research & Data Portal</span>
+</a>
+           <a href="/feedback" class="nav-item">
+    ✉ <span>Feedback</span>
+</a>
+<a href="/admin" class="nav-item">
+    🔐 <span>Admin Login</span>
+</a>
+
+        </div>
+
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Historical COVID-19 Database
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Dashboard / Overview</p>
+                <h2>Global Overview</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="data-badge">
+                    ● Historical Data
+                </span>
+
+                <div class="profile">CI</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div class="welcome-text">
+
+                <p class="eyebrow">
+                    GLOBAL HEALTH DATA PLATFORM
+                </p>
+
+                <h1>
+                    Understanding the pandemic<br>
+                    through data.
+                </h1>
+
+                <p>
+                    Explore historical COVID-19 trends, compare countries,
+                    and discover insights into cases, deaths, vaccinations,
+                    government responses and mobility.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">
+
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+                <div class="welcome-symbol">+</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GLOBAL STATISTICS -->
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">GLOBAL STATISTICS</p>
+                    <h2>COVID-19 at a glance</h2>
+                </div>
+
+                <span class="historical-label">
+                    Latest available dataset values
+                </span>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <!-- TOTAL CASES -->
+                <div class="stat-card cases-card">
+
+                    <div class="stat-top">
+                        <span>Total Cases</span>
+                        <div class="stat-icon">✚</div>
+                    </div>
+
+                    <h3>{{ stats.cases }}</h3>
+                    <p>Reported worldwide cases</p>
+
+                </div>
+
+
+                <!-- TOTAL DEATHS -->
+                <div class="stat-card deaths-card">
+
+                    <div class="stat-top">
+                        <span>Total Deaths</span>
+                        <div class="stat-icon">♡</div>
+                    </div>
+
+                    <h3>{{ stats.deaths }}</h3>
+                    <p>Reported worldwide deaths</p>
+
+                </div>
+
+
+                <!-- TOTAL VACCINATIONS -->
+                <div class="stat-card vaccine-card">
+
+                    <div class="stat-top">
+                        <span>Total Vaccinations</span>
+                        <div class="stat-icon">✚</div>
+                    </div>
+
+                    <h3>{{ stats.vaccinations }}</h3>
+                    <p>Reported vaccination doses</p>
+
+                </div>
+
+
+                <!-- LOCATIONS -->
+                <div class="stat-card location-card">
+
+                    <div class="stat-top">
+                        <span>Locations Covered</span>
+                        <div class="stat-icon">◎</div>
+                    </div>
+
+                    <h3>{{ stats.locations }}</h3>
+                    <p>Locations in the database</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GLOBAL COVID CHART -->
+        <section class="section chart-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">DATA VISUALIZATION</p>
+
+                    <h2>Global COVID-19 trends</h2>
+
+                    <p class="section-description">
+                        Monthly reported cases and deaths over time.
+                    </p>
+                </div>
+
+                <span class="chart-tag">Worldwide</span>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+                        <h3>Cases & Deaths Over Time</h3>
+                        <p>Monthly historical trends</p>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="globalTrendsChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">EXPLORE THE DATA</p>
+                    <h2>Discover more insights</h2>
+                </div>
+
+            </div>
+
+
+            <div class="features-grid">
+
+
+                <!-- COUNTRY ANALYSIS -->
+                <a href="/country-analysis" class="feature-card">
+
+                    <div class="feature-icon">◎</div>
+
+                    <h3>Country Analysis</h3>
+
+                    <p>
+                        Explore COVID-19 statistics by country.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+                <!-- VACCINATION ANALYSIS -->
+                <a href="/vaccination-analysis" class="feature-card">
+
+                    <div class="feature-icon">✚</div>
+
+                    <h3>Vaccination Trends</h3>
+
+                    <p>
+                        Discover vaccination progress across countries.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+                <!-- GOVERNMENT POLICIES -->
+                <a href="/government-policy" class="feature-card">
+
+                    <div class="feature-icon">▤</div>
+
+                    <h3>Government Policies</h3>
+
+                    <p>
+                        Understand pandemic policy responses.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+                <!-- MOBILITY ANALYSIS -->
+                <a href="/mobility-trends" class="feature-card">
+
+                    <div class="feature-icon">⌁</div>
+
+                    <h3>Mobility Analysis</h3>
+
+                    <p>
+                        Explore changes in people's mobility.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                COVID Insights · Academic Database Management System Project
+            </p>
+
+            <p>
+                Historical data sourced from Our World in Data.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- GLOBAL CHART SCRIPT -->
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+
+</body>
+</html>

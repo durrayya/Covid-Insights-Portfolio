@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Explorer | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        .explorer-heading {
+            margin-bottom: 25px;
+        }
+
+        .explorer-heading h1 {
+            font-size: 32px;
+            margin: 12px 0;
+            color: #243b53;
+        }
+
+        .explorer-heading p {
+            color: #8190a0;
+        }
+
+        .filter-card,
+        .table-card,
+        .result-summary {
+            background: white;
+            border: 1px solid #edf1f5;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #243b53;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .explorer-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .explorer-button {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            background: #168b91;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .explorer-button.secondary {
+            background: #243b53;
+        }
+
+        .explorer-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .summary-item h3 {
+            color: #8190a0;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .summary-item strong {
+            color: #168b91;
+            font-size: 25px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .explorer-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .explorer-table th,
+        .explorer-table td {
+            padding: 13px 15px;
+            border-bottom: 1px solid #edf1f5;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .explorer-table th {
+            background: #f3f7fa;
+            color: #243b53;
+        }
+
+        .explorer-table td {
+            color: #536579;
+        }
+
+        .explorer-table tr:hover {
+            background: #f8fbfc;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        #explorerMessage {
+            color: #8190a0;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .filter-grid,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>COVID<span class="brand-light">Insights</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="/" class="nav-item">⌂ <span>Overview</span></a>
+
+            <a href="/country-analysis" class="nav-item">◎ <span>Country Analysis</span></a>
+
+            <a href="/country-comparison" class="nav-item">⇄ <span>Country Comparison</span></a>
+
+            <a href="/vaccination-analysis" class="nav-item">◉ <span>Vaccination Analysis</span></a>
+
+            <a href="/government-policy" class="nav-item">▤ <span>Government Policies</span></a>
+
+            <a href="/mobility-trends" class="nav-item">⌁ <span>Mobility Trends</span></a>
+
+            <a href="/data-explorer" class="nav-item active">▦ <span>Data Explorer</span></a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="menu-label">INFORMATION</p>
+            <a href="/about" class="nav-item">ⓘ <span>About Project</span></a>
+            <a href="/feedback" class="nav-item">✉ <span>Feedback</span></a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Historical COVID-19 Database
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Dashboard / Data Explorer</p>
+                <h2>Data Explorer</h2>
+            </div>
+        </header>
+
+
+        <section class="explorer-heading">
+
+            <p class="eyebrow">EXPLORE THE DATABASE</p>
+
+            <h1>COVID-19 Data Explorer</h1>
+
+            <p>
+                Search, filter and explore historical COVID-19 records
+                across countries and datasets.
+            </p>
+
+        </section>
+
+
+        <!-- FILTERS -->
+        <section class="filter-card">
+
+            <h2>Filter Records</h2>
+
+            <br>
+
+            <div class="filter-grid">
+
+                <div class="filter-group">
+                    <label for="datasetSelect">Select Dataset</label>
+
+                    <select id="datasetSelect">
+                        <option value="cases">COVID Cases & Deaths</option>
+                        <option value="vaccinations">Vaccinations</option>
+                        <option value="testing">Testing</option>
+                        <option value="hospitalizations">Hospitalizations</option>
+                        <option value="excess_mortality">Excess Mortality</option>
+                        <option value="policies">Government Policies</option>
+                        <option value="mobility">Google Mobility</option>
+                    </select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="countrySelect">Select Country</label>
+
+                    <select id="countrySelect">
+                        <option value="">All Countries</option>
+
+                        {% for country in countries %}
+                        <option value="{{ country[0] }}">
+                            {{ country[1] }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+
+            </div>
+
+
+            <div class="explorer-actions">
+
+                <button class="explorer-button" id="searchButton">
+                    Search Records
+                </button>
+
+                <button class="explorer-button secondary" id="resetButton">
+                    Reset Filters
+                </button>
+
+                <button class="explorer-button secondary" id="exportButton">
+                    Export CSV
+                </button>
+
+            </div>
+
+            <p id="explorerMessage">
+                Select a dataset and click Search Records.
+            </p>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="result-summary">
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <h3>Total Matching Records</h3>
+                    <strong id="totalRecords">0</strong>
+                </div>
+
+                <div class="summary-item">
+                    <h3>Current Page</h3>
+                    <strong id="currentPage">0</strong>
+                </div>
+
+                <div class="summary-item">
+                    <h3>Total Pages</h3>
+                    <strong id="totalPages">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS TABLE -->
+        <section class="table-card">
+
+            <h2>Database Records</h2>
+
+            <br>
+
+            <div class="table-wrapper">
+
+                <table class="explorer-table">
+
+                    <thead id="tableHead">
+                        <tr>
+                            <th>Records will appear here</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="pagination">
+
+                <button class="explorer-button secondary"
+                        id="previousButton" disabled>
+                    Previous
+                </button>
+
+                <span id="pageInformation">Page 0 of 0</span>
+
+                <button class="explorer-button secondary"
+                        id="nextButton" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>
+                COVID Insights · Academic Database Management System Project
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/data_explorer.js') }}?v=1"></script>
+
+</body>
+</html>

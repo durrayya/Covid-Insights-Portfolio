@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Project | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .about-container {
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #102c46, #087f8c);
+            color: white;
+            padding: 45px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        .about-hero h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            line-height: 1.8;
+            font-size: 16px;
+            max-width: 800px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .about-card h2 {
+            color: #12334d;
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            color: #596575;
+            line-height: 1.8;
+        }
+
+        .member-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .member {
+            background: #f3f8fa;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 4px solid #087f8c;
+        }
+
+        .member h3 {
+            color: #12334d;
+            margin-bottom: 10px;
+        }
+
+        .member p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .role {
+            color: #087f8c;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #f3f8fa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #087f8c;
+            margin-bottom: 8px;
+        }
+
+        .about-footer {
+            text-align: center;
+            color: #758292;
+            padding: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>COVID Insights</h2>
+            <p>Data Exploration Dashboard</p>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-item">⌂ <span>Overview</span></a>
+
+            <a href="/country-analysis" class="nav-item">
+                🌍 <span>Country Analysis</span>
+            </a>
+
+            <a href="/country-comparison" class="nav-item">
+                ⇄ <span>Country Comparison</span>
+            </a>
+
+            <a href="/vaccination-analysis" class="nav-item">
+                💉 <span>Vaccination Analysis</span>
+            </a>
+
+            <a href="/government-policy" class="nav-item">
+                🏛 <span>Government Policies</span>
+            </a>
+
+            <a href="/mobility-trends" class="nav-item">
+                🚶 <span>Mobility Trends</span>
+            </a>
+
+            <a href="/data-explorer" class="nav-item">
+                📊 <span>Data Explorer</span>
+            </a>
+
+            <a href="/about" class="nav-item active">
+                ℹ <span>About Project</span>
+            </a>
+
+            <a href="/feedback" class="nav-item">
+                ✉ <span>Feedback</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="about-container">
+
+            <section class="about-hero">
+                <h1>About COVID Insights</h1>
+
+                <p>
+                    COVID Insights is an academic database management
+                    project developed to explore and understand historical
+                    COVID-19 data through an interactive website.
+
+                    The project brings together information about cases,
+                    deaths, vaccinations, testing, hospitalizations,
+                    government policies and mobility trends to make
+                    pandemic-related data easier to explore and understand.
+                </p>
+            </section>
+
+            <section class="about-card">
+                <h2>Project Overview</h2>
+
+                <p>
+                    This project uses historical COVID-19 datasets from
+                    Our World in Data. The information is organized and
+                    managed using Microsoft SQL Server, while Python Flask
+                    connects the database to an interactive web interface.
+
+                    Through visualizations, country-level analysis,
+                    comparisons and data exploration tools, COVID Insights
+                    demonstrates how database systems can be used to
+                    organize, retrieve and analyze real-world information.
+                </p>
+            </section>
+
+            <section class="about-card">
+                <h2>Our Group</h2>
+
+                <p>
+                   <p>
+    This project was completed collaboratively by all three
+    group members, with everyone contributing to its planning,
+    development and completion. Through teamwork, cooperation
+    and shared effort, we worked together to bring COVID Insights
+    to life.
+</p>
+                </p>
+
+                <div class="member-list">
+
+                    <div class="member">
+                        <h3>Durrayya Bilal</h3>
+                        <p><strong>Student ID:</strong> B05-0925-000039</p>
+                        <p class="role">
+                            Primary Project Developer & Coordinator
+                        </p>
+                    </div>
+
+                    <div class="member">
+                        <h3>Hanifa Dyer</h3>
+                        <p><strong>Student ID:</strong> B05-0925-000066</p>
+                        <p class="role">Group Member</p>
+                    </div>
+
+                    <div class="member">
+                        <h3>Ruqqiya Abdul Wahid</h3>
+                        <p><strong>Student ID:</strong> B05-0925-000053</p>
+                        <p class="role">Group Member</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="about-card">
+                <h2>Academic Information</h2>
+
+                <div class="project-details">
+
+                    <div class="detail-box">
+                        <strong>Project Title</strong>
+                        COVID Insights
+                    </div>
+
+                    <div class="detail-box">
+                        <strong>Subject</strong>
+                        Database Management Systems (DBMS) Lab
+                    </div>
+
+                    <div class="detail-box">
+                        <strong>Project Type</strong>
+                        Final Lab Project
+                    </div>
+
+                    <div class="detail-box">
+                        <strong>Instructor</strong>
+                        Miss Ayesha Nusrat
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="about-card">
+                <h2>Technologies Used</h2>
+
+                <p>
+                    Microsoft SQL Server, Python, Flask, HTML, CSS,
+                    JavaScript and Chart.js.
+                </p>
+            </section>
+
+            <section class="about-card">
+                <h2>Data Source & Acknowledgment</h2>
+
+                <p>
+                    The historical COVID-19 data used in this project
+                    is sourced from Our World in Data.
+
+                    We acknowledge Our World in Data for making
+                    this valuable public dataset available for
+                    educational and research purposes.
+                </p>
+
+                <p>
+                    <a href="https://ourworldindata.org/coronavirus"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit Our World in Data – Coronavirus
+                    </a>
+                </p>
+            </section>
+
+            <div class="about-footer">
+                COVID Insights | DBMS Lab Final Project
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

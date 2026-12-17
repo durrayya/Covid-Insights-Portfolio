@@ -1,0 +1,6 @@
+/* Overview polish: avoid accidental horizontal scrolling and bright scrollbars. */
+html, body { overflow-x: hidden; }
+.sidebar { scrollbar-width: thin; scrollbar-color: #1d5074 transparent; }
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: #1d5074; border-radius: 99px; }

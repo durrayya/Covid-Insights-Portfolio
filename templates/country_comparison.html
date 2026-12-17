@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Country Comparison | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body><div class="dashboard">
+<aside class="sidebar"><div class="brand"><div class="brand-icon">C</div><span>COVID<span class="brand-light">Insights</span></span></div><p class="menu-label">ANALYTICS</p><nav class="side-nav"><a href="/" class="nav-item">⌂ <span>Overview</span></a><a href="/country-analysis" class="nav-item">◎ <span>Country Analysis</span></a><a href="/country-comparison" class="nav-item active">⇄ <span>Country Comparison</span></a><a href="/vaccination-analysis" class="nav-item">◉ <span>Vaccination Analysis</span></a><a href="/government-policy" class="nav-item">▤ <span>Government Policy</span></a><a href="/mobility-trends" class="nav-item">⌁ <span>Mobility Trends</span></a><a href="/data-explorer" class="nav-item">▦ <span>Data Explorer</span></a></nav><div class="sidebar-bottom"><p class="menu-label">PROJECT</p><a href="/about" class="nav-item">ⓘ <span>About Project</span></a><a href="/research-request" class="nav-item">⇩ <span>Research Portal</span></a><a href="/feedback" class="nav-item">✉ <span>Feedback</span></a><a href="/admin" class="nav-item">⌁ <span>Admin Login</span></a></div><div class="sidebar-footer"><span class="status-dot"></span>Historical database</div></aside>
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="breadcrumb">Dashboard / Country Comparison</p>
+            <h2>Country Comparison</h2>
+        </div>
+
+        <a href="/" class="data-badge">← Back to Overview</a>
+    </header>
+
+    <section class="section">
+
+        <p class="eyebrow">COMPARE GLOBAL DATA</p>
+
+        <h2>Compare COVID-19 Across Countries</h2>
+
+        <p class="section-description">
+            Select two countries to compare their historical COVID-19 statistics.
+        </p>
+
+        <div class="chart-card" style="margin-top:25px;">
+
+            <div class="stats-grid">
+
+                <div>
+                    <label for="countryA">First Country</label>
+
+                    <select id="countryA" class="country-select">
+                        <option value="">Select first country</option>
+
+                        {% for country in countries %}
+                        <option value="{{ country[0] }}">
+                            {{ country[1] }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="countryB">Second Country</label>
+
+                    <select id="countryB" class="country-select">
+                        <option value="">Select second country</option>
+
+                        {% for country in countries %}
+                        <option value="{{ country[0] }}">
+                            {{ country[1] }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+            </div>
+
+            <button id="compareButton"
+                    style="margin-top:25px; padding:13px 25px;
+                    background:#168b91; color:white; border:0;
+                    border-radius:8px; cursor:pointer; font-weight:600;">
+
+                Compare Countries
+
+            </button>
+
+            <p id="comparisonMessage"
+               style="margin-top:15px; color:#8190a0;"></p>
+
+        </div>
+
+
+        <div id="comparisonResults" style="display:none;">
+
+            <div class="chart-card" style="margin-top:30px;">
+
+                <h3>Total COVID-19 Cases Comparison</h3>
+
+                <div class="chart-container">
+                    <canvas id="casesComparisonChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="chart-card" style="margin-top:25px;">
+
+                <h3>Total COVID-19 Deaths Comparison</h3>
+
+                <div class="chart-container">
+                    <canvas id="deathsComparisonChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/comparison.js') }}?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Policy Analysis | COVID Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        .policy-header {
+            margin-bottom: 30px;
+        }
+
+        .policy-header h1 {
+            font-size: 32px;
+            margin: 12px 0;
+            color: #243b53;
+        }
+
+        .policy-header p {
+            color: #8190a0;
+        }
+
+        .policy-selection,
+        .policy-stat-card,
+        .policy-chart-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #edf1f5;
+        }
+
+        .policy-selection label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .policy-selection select {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .policy-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .policy-stat-card h3 {
+            font-size: 15px;
+            color: #8190a0;
+            margin-bottom: 15px;
+        }
+
+        .policy-stat-card h2 {
+            font-size: 27px;
+            color: #168b91;
+        }
+
+        .policy-chart-card h2 {
+            margin-bottom: 20px;
+            color: #243b53;
+        }
+
+        .policy-chart {
+            height: 350px;
+            position: relative;
+        }
+
+        #policyMessage {
+            margin-top: 15px;
+            color: #8190a0;
+        }
+
+        .policy-note {
+            color: #8190a0;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 850px) {
+            .policy-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .policy-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">C</div>
+
+            <span>COVID<span class="brand-light">Insights</span></span>
+
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="/" class="nav-item">
+                ⌂ <span>Overview</span>
+            </a>
+
+            <a href="/" class="nav-item">
+                ▥ <span>Global Analysis</span>
+            </a>
+
+            <a href="/country-analysis" class="nav-item">
+                ◎ <span>Country Analysis</span>
+            </a>
+
+            <a href="/country-comparison" class="nav-item">
+                ⇄ <span>Country Comparison</span>
+            </a>
+
+            <a href="/vaccination-analysis" class="nav-item">
+                ◉ <span>Vaccination Analysis</span>
+            </a>
+
+            <a href="/government-policy" class="nav-item active">
+                ▤ <span>Government Policies</span>
+            </a>
+
+            <a href="/mobility-trends" class="nav-item">
+                ⌁ <span>Mobility Trends</span>
+            </a>
+
+            <a href="/data-explorer" class="nav-item">
+                ▦ <span>Data Explorer</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <p class="menu-label">INFORMATION</p>
+
+            <a href="/about" class="nav-item">
+                ⓘ <span>About Project</span>
+            </a>
+
+            <a href="/feedback" class="nav-item">
+                ✉ <span>Feedback</span>
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="status-dot"></div>
+
+            Historical COVID-19 Database
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="breadcrumb">
+                    Dashboard / Government Policies
+                </p>
+
+                <h2>Government Policy Analysis</h2>
+
+            </div>
+
+        </header>
+
+
+        <section class="policy-header">
+
+            <p class="eyebrow">GOVERNMENT RESPONSE ANALYSIS</p>
+
+            <h1>COVID-19 Government Policies</h1>
+
+            <p>
+                Explore historical government restrictions,
+                public health measures and pandemic response levels.
+            </p>
+
+        </section>
+
+
+        <!-- COUNTRY SELECTION -->
+
+        <section class="policy-selection">
+
+            <label for="policyCountry">
+                Select Country
+            </label>
+
+            <select id="policyCountry">
+
+                <option value="">
+                    Choose a country
+                </option>
+
+                {% for country in countries %}
+
+                <option value="{{ country[0] }}">
+                    {{ country[1] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <p id="policyMessage">
+                Select a country to explore government policies.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="policy-stats">
+
+            <div class="policy-stat-card">
+
+                <h3>Stringency Index</h3>
+
+                <h2 id="stringencyValue">--</h2>
+
+            </div>
+
+
+            <div class="policy-stat-card">
+
+                <h3>Containment & Health Index</h3>
+
+                <h2 id="containmentValue">--</h2>
+
+            </div>
+
+
+            <div class="policy-stat-card">
+
+                <h3>School Closing Policy</h3>
+
+                <h2 id="schoolValue">--</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- STRINGENCY CHART -->
+
+        <section class="policy-chart-card">
+
+            <h2>Government Response Over Time</h2>
+
+            <div class="policy-chart">
+
+                <canvas id="stringencyChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOSURE POLICIES -->
+
+        <section class="policy-chart-card">
+
+            <h2>School and Workplace Closing Policies</h2>
+
+            <div class="policy-chart">
+
+                <canvas id="closureChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- PUBLIC HEALTH POLICIES -->
+
+        <section class="policy-chart-card">
+
+            <h2>Public Health Measures Over Time</h2>
+
+            <div class="policy-chart">
+
+                <canvas id="healthPolicyChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <p class="policy-note">
+            Data source: Our World in Data / Oxford COVID-19 Government Response Tracker.
+            Policy scores represent recorded policy levels, not percentages.
+        </p>
+
+
+        <footer class="footer">
+
+            <p>
+                COVID Insights · Academic Database Management System Project
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/government_policy.js') }}?v=1"></script>
+
+
+</body>
+
+</html>
